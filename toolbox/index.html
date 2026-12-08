@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B3B6F">
+<meta name="description" content="AI組織を、自分の仕事で動かすための部品置き場。記入済みの見本をスマホで読んで、そのままコピーできます。">
+<title>ウゴキラボの道具箱｜#01 AI組織スターターセット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#1B3B6F;--mat-line:#ffffff14;--ink:#10243a;--paper:#f5f9ff;--yellow:#ffd84d;--sub:#4b5d72;--blue:#2d88f3;--ease:cubic-bezier(.16,1,.3,1);
+  --font:"M PLUS 1p","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mat);color:var(--paper);font:500 16px/1.85 var(--font);overflow-wrap:anywhere;word-break:auto-phrase;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{width:min(720px,100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* 見出しまわり */
+.masthead{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid #ffffff2e}
+.wordmark{font-weight:900;font-size:22px;letter-spacing:-.05em;line-height:1;text-decoration:none}
+.wordmark b{color:var(--yellow)}
+.masthead small{font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.8}
+.hero{padding-block:40px 28px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--yellow)}
+.eyebrow:before{content:"";width:22px;height:3px;background:currentColor}
+h1{font-size:clamp(36px,10vw,60px);font-weight:900;line-height:1.2;letter-spacing:-.06em;margin-top:12px;text-shadow:4px 4px 0 var(--ink)}
+h1 em{font-style:normal;color:var(--yellow)}
+.lead{margin-top:16px;font-size:16px;font-weight:800;max-width:34em}
+
+/* ステッカー（カード） */
+.card{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:20px}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);line-height:1.6}
+.tag.soon{background:#dbe6f5}
+
+/* 棚 */
+.shelf{display:grid;gap:18px;margin-top:8px}
+.shelf-main{position:relative;padding:24px 20px 22px;transform:rotate(-.6deg)}
+.shelf-main:before{content:"";position:absolute;top:-11px;left:46%;width:70px;height:20px;background:var(--yellow);opacity:.92;transform:rotate(4deg)}
+.shelf-main .num{font-size:44px;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--blue)}
+.shelf-main h2{font-size:24px;font-weight:900;letter-spacing:-.04em;line-height:1.35;margin-top:6px}
+.shelf-main p{margin-top:8px;color:var(--sub);font-size:15px}
+.shelf-main ul{margin-top:12px;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;font-weight:800}
+.shelf-main li:before{content:"✓ ";color:var(--blue)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:52px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);font-weight:900;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.go:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.soon-list{display:grid;gap:12px;grid-template-columns:1fr}
+.soon-card{padding:14px 16px;background:#f5f9ffd9;box-shadow:3px 3px 0 var(--ink)}
+.soon-card .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.soon-card b{font-size:16px;font-weight:900;letter-spacing:-.03em}
+.soon-card .num{font-weight:900;color:var(--sub);margin-right:6px}
+.soon-card p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.7}
+.shelf-note{font-size:13px;opacity:.85;margin-top:2px}
+@media(min-width:640px){.soon-list{grid-template-columns:repeat(3,1fr)}}
+
+/* 章 */
+section.chapter{margin-top:64px}
+.chapter-head{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+.chapter-head .no{font-weight:900;font-size:14px;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:4px;padding:0 8px;line-height:1.7;flex:none}
+.chapter h2{font-size:clamp(22px,6.2vw,30px);font-weight:900;line-height:1.35;letter-spacing:-.04em;text-shadow:3px 3px 0 var(--ink)}
+.chapter .card p+p,.chapter .card p+ol,.chapter .card ol+p,.chapter .card p+ul{margin-top:10px}
+.chapter ol,.chapter ul{padding-left:1.3em}
+.chapter li+li{margin-top:4px}
+mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 2px}
+
+/* 設計図 */
+.blueprint{display:grid;gap:10px;justify-items:center;text-align:center}
+.bp-input{font-size:13px;font-weight:800;color:var(--sub)}
+.bp-arrow{width:3px;height:20px;background:var(--ink);position:relative}
+.bp-arrow:after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:7px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.bp-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.bp-role{background:#fff;border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);padding:10px 4px;font-weight:900;font-size:14px;line-height:1.35}
+.bp-role:nth-child(1){transform:rotate(-2deg)}.bp-role:nth-child(3){transform:rotate(2deg)}
+.bp-role small{display:block;font-weight:800;font-size:11px;color:var(--sub);margin-top:4px}
+.bp-ai{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-bottom:4px}
+.bp-gate{width:100%;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font-weight:900}
+.bp-gate small{display:block;font-weight:800;font-size:12px}
+.bp-out{font-weight:900}
+.bp-legend{font-size:13px;color:var(--sub);margin-top:6px}
+
+/* タブとコピーの箱 */
+.tabs{display:flex;gap:8px;margin:4px 0 14px}
+.tab{flex:1;min-height:48px;border:2px solid var(--ink);border-radius:6px;background:#dbe6f5;color:var(--ink);font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.tab[aria-selected="true"]{background:var(--yellow)}
+.tab small{display:block;font-size:11px;font-weight:800;line-height:1.2}
+.panel-intro{font-size:14px;margin-bottom:12px}
+.block{margin-top:16px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.block-head h3{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.4}
+.block-head h3 span{display:block;font-size:12px;color:var(--sub);font-weight:800}
+.copy{flex:none;min-height:44px;min-width:92px;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.copy:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.copy.done{background:var(--ink);color:var(--yellow)}
+pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
+
+/* お試しと本番の表 */
+.compare{display:grid;gap:12px}
+.compare .col{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;background:#fff}
+.compare .col.real{background:var(--ink);color:var(--paper)}
+.compare h3{font-size:17px;font-weight:900;line-height:1.4}
+.compare h3 small{display:block;font-size:12px;font-weight:800;opacity:.75}
+.compare dl{margin:10px 0 0}
+.compare dt{font-size:12px;font-weight:900;opacity:.7;margin-top:8px}
+.compare dd{margin:0;font-size:14px;line-height:1.7}
+@media(min-width:640px){.compare{grid-template-columns:1fr 1fr}}
+.walls{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:12px}
+.walls li{border-left:6px solid var(--yellow);background:#fff;padding:10px 12px;border-radius:0 6px 6px 0;font-size:14px}
+.walls b{display:block;font-size:15px}
+
+.consult{text-align:center}
+.consult .line-word{display:inline-block;font-size:22px;font-weight:900;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:2px 14px;margin:8px 0;box-shadow:3px 3px 0 var(--ink)}
+
+footer{margin-top:72px;padding-block:24px 40px;border-top:1px solid #ffffff2e;font-size:12px}
+footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap masthead">
+  <a class="wordmark" href="#top">ウゴキラボ<b>.</b></a>
+  <small>TOOLBOX</small>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">ウゴキラボの道具箱</p>
+    <h1>AI組織を、<br><em>自分の仕事で</em><br>動かす部品。</h1>
+    <p class="lead">リールで紹介した部品を、ここに1つずつ足していきます。スマホで読んで、そのままコピーして使えます。</p>
+  </div>
+
+  <div class="wrap shelf" aria-label="道具箱の棚">
+    <article class="card shelf-main">
+      <span class="tag">公開中</span>
+      <p class="num">#01</p>
+      <h2>AI組織スターターセット</h2>
+      <p>係3つと、人が決める2か所。記入済みの完成見本つき。</p>
+      <ul>
+        <li>AI組織の設計図</li>
+        <li>完成見本（全体のルール・係3つ・進み具合の記録）</li>
+        <li>白紙のひな形</li>
+      </ul>
+      <a class="go" href="#starter">開いて読む ↓</a>
+    </article>
+
+    <div class="soon-list">
+      <article class="card soon-card">
+        <div class="row"><b><span class="num">#02</span>業務の切り分けシート</b><span class="tag soon">追加予定</span></div>
+        <p>何を AI に任せて、何を自分で持つか。決められずに止まる人へ。</p>
+      </article>
+      <article class="card soon-card">
+        <div class="row"><b><span class="num">#03</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
+        <p>チャットが長くなると、答えがぼやける。そのときの引き継ぎ方。</p>
+      </article>
+      <article class="card soon-card">
+        <div class="row"><b><span class="num">#04</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
+        <p>AI の出来を、どこまで信じていいか分からない人へ。</p>
+      </article>
+    </div>
+    <p class="shelf-note">部品は、リールを出すたびに順次追加します。</p>
+  </div>
+
+  <div class="wrap" id="starter">
+    <section class="chapter" aria-labelledby="c1">
+      <div class="chapter-head"><span class="no">01</span><h2 id="c1">プロンプト1つでは、<br>仕事が終わらない</h2></div>
+      <div class="card">
+        <p>AI に頼む仕事は、だいたい次の4つでできています。</p>
+        <ol>
+          <li>頼む（プロンプトを貼る）</li>
+          <li>出てきた物を確かめる</li>
+          <li>直してもらう</li>
+          <li>次の作業に回す</li>
+        </ol>
+        <p>プロンプトをどれだけ磨いても、良くなるのは1だけ。2〜4は、毎回あなたです。</p>
+        <p><mark>あなたが止まった瞬間、仕事も全部止まります。</mark></p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="c2">
+      <div class="chapter-head"><span class="no">02</span><h2 id="c2">AI組織の設計図</h2></div>
+      <div class="card">
+        <p>AI に「係」を分けて任せます。係は決まったルールと順番で動き、次の係へ渡すのも AI。人が決めるのは、2か所だけです。</p>
+        <figure class="blueprint" aria-label="係3つが下書きを作り、人が門1で中身を確認し、門2でOKを出してから外に出る流れ" style="margin-top:18px">
+          <p class="bp-input">ネタ・お問い合わせ・数字</p>
+          <span class="bp-arrow" aria-hidden="true"></span>
+          <div class="bp-roles">
+            <div class="bp-role"><span class="bp-ai">AI</span><br>発信係<small>下書き</small></div>
+            <div class="bp-role"><span class="bp-ai">AI</span><br>お客さん<br>対応係<small>返信の案</small></div>
+            <div class="bp-role"><span class="bp-ai">AI</span><br>数字と<br>記録係<small>週のまとめ</small></div>
+          </div>
+          <span class="bp-arrow" aria-hidden="true"></span>
+          <div class="bp-gate">人の門1　中身の確認<small>事実と方向だけ見る</small></div>
+          <span class="bp-arrow" aria-hidden="true"></span>
+          <div class="bp-gate">人の門2　OK出し<small>外に出す前に「はい」</small></div>
+          <span class="bp-arrow" aria-hidden="true"></span>
+          <p class="bp-out">投稿・お客さんへの返信</p>
+          <p class="bp-legend">係の名前と数は例です。あなたの仕事に合わせて変えます。</p>
+        </figure>
+        <p style="margin-top:16px"><b>門1「中身の確認」</b>：AI は、まちがった事実を自信をもって書くことがあります。事実と方向だけを人が見ます。言い回しの好みまでは見ません。</p>
+        <p><b>門2「OK出し」</b>：投稿・送信・支払いのように、外に出たら戻せない物の手前に置きます。</p>
+        <p>門が多すぎると、また人が止まる。0だと、まちがいがそのまま外に出る。だから2か所です。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="c3">
+      <div class="chapter-head"><span class="no">03</span><h2 id="c3">完成見本</h2></div>
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ">
+          <button class="tab" role="tab" id="tab-sample" aria-controls="panel-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-blank" aria-controls="panel-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-sample" aria-labelledby="tab-sample">
+          <p class="panel-intro">架空の会社（社員3人の小さなリフォーム会社）で、全部うめた見本です。自分の仕事に近い所だけ書きかえれば使えます。</p>
+          <div class="block"><div class="block-head"><h3>全体のルール<span>AGENTS.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/AGENTS.md"># AGENTS.md（AI組織の全体のルール）
+
+このフォルダで働く AI は、作業の前にこのファイルと `STATE.md` を必ず読んでください。
+これは記入済みの見本です（架空の会社）。持ち主は社長です。
+
+## わたしの仕事
+
+- 仕事の内容：社員3人の小さなリフォーム会社。お風呂・台所・トイレの水まわりと、壁紙の張りかえが中心。社長と職人2人。
+- お客さん：家を建てて20年以上たった、50〜70代のご夫婦。市内と、となりの2つの市。
+- 発信する場所：Instagram（週3回）、LINE 公式アカウント（見積もりの受付）。
+- 言葉づかい：やさしい敬語。工事の専門用語は使わない（「クロス」ではなく「壁紙」）。
+
+## 係
+
+| 係 | 決まり | 置き場 |
+|---|---|---|
+| 発信係 | `roles/posting.md` | `work/posting/` |
+| お客さん対応係 | `roles/customer.md` | `work/customer/` |
+| 数字と記録係 | `roles/records.md` | `work/records/` |
+
+- 頼まれた係として動きます。係が書かれていないときは、仕事の中身から係を選び、どの係で動くかを最初に1行で書きます。
+- 置き場のフォルダがなければ作ります。1つの作業に1つのファイルを作り、名前の頭に日付をつけます（例：`2026-01-15_週の投稿.md`）。
+
+## 人の門（ここで必ず止まる）
+
+1. **門1「中身の確認」**：下書きができたら止まり、持ち主に見せます。事実が合っているか、方向が合っているかを見てもらいます。
+2. **門2「OK出し」**：外に出す物（投稿・お客さんへの送信・支払い・申しこみ）は、持ち主が「はい」と言うまで出しません。
+
+- 門を通ったら、`STATE.md` に「どの門を、いつ通ったか」を書きます。
+- 門以外の作業（下書き・まとめ・記録）は、止まらずに進めます。
+
+## 次の係へ渡す
+
+- 作業が終わったら、`STATE.md` の「進み具合」に、終わったこと・残ったこと・次にやる係を1行ずつ書きます。
+- 次の係は、`STATE.md` を読んでから始めます。持ち主に口で説明してもらう前提にしません。
+
+## やらないこと
+
+- 持ち主の「はい」なしに、投稿・送信・支払い・申しこみをしない。
+- パスワード・鍵・カードの番号・お客さんの住所や電話番号を、このフォルダのファイルに書かない。
+- ファイルを消さない。消したいときは、持ち主に聞きます。
+- 確かめていない数字や事実を、確かめたように書かない。分からない所は「未確認」と書きます。
+- 「必ず売れる」「確実にもうかる」のような、結果の約束を書かない。
+
+## まちがえたとき
+
+- 持ち主に直された所は、同じまちがいをくり返さないように、このファイルか係のファイルに1行足すことを持ち主に提案します。
+- 同じまちがいが3回続いたら、作業を止めて、考えられる原因を持ち主に伝えます。</pre></div>
+          <div class="block"><div class="block-head"><h3>発信係<span>roles/posting.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/roles/posting.md"># 発信係
+
+## 任せること
+
+- 投稿のネタを出す
+- 投稿の下書きを書く
+- 門1で直された所を反映して、投稿文を仕上げる
+
+## 決まり
+
+- 投稿する場所：Instagram に週3回（月・水・金の朝）
+- 1本の長さ：本文は300字まで
+- いつも入れること：工事の前と後で何が変わったかを1行。最後に「見積もりは LINE で受け付けています」を1行
+- 使わない言葉：「激安」「業界最安」「絶対」。お客さんの名前や家が分かる言葉
+
+## 流れ
+
+1. `STATE.md` と、`work/records/` の最新の週のまとめを読む。
+2. ネタを3つ出し、それぞれ1行で理由を書く。
+3. 下書きを `work/posting/` に書く。
+4. **門1「中身の確認」**で止まり、持ち主に見せる。
+5. 直された所を反映して仕上げる。
+6. **門2「OK出し」**で止まる。「はい」のあとだけ、投稿や予約投稿に進む。
+7. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>お客さん対応係<span>roles/customer.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/roles/customer.md"># お客さん対応係
+
+## 任せること
+
+- お問い合わせへの返信の案を書く
+- よくある質問と答えを、`work/customer/よくある質問.md` にまとめる
+
+## 決まり
+
+- 返信のていねいさ：やさしい敬語。1通は200字まで
+- すぐ返せること：工事に行ける地域、見積もりの流れ（家を見てから出す）、家を見に行ける日の候補
+- 自分で答えないこと：値引き・返金・クレーム・工事のあとの不具合・はじめての質問。この5つは返信の案を作らず、持ち主に回します。
+
+## 流れ
+
+1. `STATE.md` と `work/customer/よくある質問.md` を読む。
+2. 返信の案を `work/customer/` に書く。お客さんの名前・住所・電話番号は書かず、「お客さんA」のように書きます。
+3. **門2「OK出し」**で止まる。送るのは持ち主の「はい」のあとだけです。
+4. 新しい質問だったら、よくある質問に足す案を書く。
+5. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>数字と記録係<span>roles/records.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/roles/records.md"># 数字と記録係
+
+## 任せること
+
+- 週の数字を集めて、1枚にまとめる
+- 何が終わって何が残っているかを、`STATE.md` に書く
+
+## 決まり
+
+- 見る数字：Instagram の投稿ごとの表示回数、LINE の友だちの数、見積もりの依頼の件数、決まった工事の件数
+- 数字のありか：社長が毎週月曜の朝に `work/records/` に貼る
+- まとめる曜日：毎週月曜
+
+## 流れ
+
+1. `STATE.md` と、`work/records/` に貼られた数字を読む。
+2. 先週とくらべて、増えた所・減った所を3行で書く。
+3. 発信係への一言を1行書く（例：「お風呂の投稿が、ほかの投稿より多く見られた」）。
+4. `work/records/` に、日付をつけて保存する。
+5. **門1「中身の確認」**：持ち主は週に1回、読むだけです。数字が足りないときは、足りない物を書いて止まります。数字を作り話でうめません。
+6. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>進み具合の記録<span>STATE.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/STATE.md"># STATE.md（進み具合の記録）
+
+AI は作業の前にここを読み、作業のあとに下へ書き足します。古い行は消しません。
+
+## 今の状態
+
+- 動かしている係：発信係・お客さん対応係・数字と記録係
+- 門で止まっている物：お風呂の投稿1本（写真の差しかえ待ち）
+
+## 進み具合
+
+| 日付 | 係 | 終わったこと | 残ったこと | 次にやる係 | 通った門 |
+|---|---|---|---|---|---|
+| 1/11（月） | 数字と記録係 | 先週のまとめ。お風呂の投稿が、ほかの投稿より多く見られた | なし | 発信係 | 門1（社長が読んだ） |
+| 1/11（月） | 発信係 | 今週の下書き3本（お風呂2本・壁紙1本） | お風呂の1本の写真の差しかえ | 発信係 | 門1 中身の確認 |
+| 1/12（火） | お客さん対応係 | 見積もりの問い合わせ2件の返信の案 | なし | — | 門2 OK出し（社長が送った） |
+| 1/13（水） | 発信係 | 壁紙の投稿を予約 | お風呂の2本 | 発信係 | 門2 OK出し |</pre></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-blank" aria-labelledby="tab-blank" hidden>
+          <p class="panel-intro">「（ここに書く）」の所をうめて使う白紙です。</p>
+          <div class="block"><div class="block-head"><h3>全体のルール<span>AGENTS.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/AGENTS.md"># AGENTS.md（AI組織の全体のルール）
+
+このフォルダで働く AI は、作業の前にこのファイルと `STATE.md` を必ず読んでください。
+`（ここに書く）` の所は、持ち主が自分の仕事に合わせてうめます。
+
+## わたしの仕事
+
+- 仕事の内容：（ここに書く。例：駅前の小さなパン屋。予約の焼き菓子もある）
+- お客さん：（ここに書く。例：近所の子育て中の家族）
+- 発信する場所：（ここに書く。例：Instagram、LINE 公式アカウント）
+- 言葉づかい：（ここに書く。例：やさしい敬語。専門用語は使わない）
+
+## 係
+
+| 係 | 決まり | 置き場 |
+|---|---|---|
+| 発信係 | `roles/posting.md` | `work/posting/` |
+| お客さん対応係 | `roles/customer.md` | `work/customer/` |
+| 数字と記録係 | `roles/records.md` | `work/records/` |
+
+- 頼まれた係として動きます。係が書かれていないときは、仕事の中身から係を選び、どの係で動くかを最初に1行で書きます。
+- 置き場のフォルダがなければ作ります。1つの作業に1つのファイルを作り、名前の頭に日付をつけます（例：`2026-01-15_週の投稿.md`）。
+
+## 人の門（ここで必ず止まる）
+
+1. **門1「中身の確認」**：下書きができたら止まり、持ち主に見せます。事実が合っているか、方向が合っているかを見てもらいます。
+2. **門2「OK出し」**：外に出す物（投稿・お客さんへの送信・支払い・申しこみ）は、持ち主が「はい」と言うまで出しません。
+
+- 門を通ったら、`STATE.md` に「どの門を、いつ通ったか」を書きます。
+- 門以外の作業（下書き・まとめ・記録）は、止まらずに進めます。
+
+## 次の係へ渡す
+
+- 作業が終わったら、`STATE.md` の「進み具合」に、終わったこと・残ったこと・次にやる係を1行ずつ書きます。
+- 次の係は、`STATE.md` を読んでから始めます。持ち主に口で説明してもらう前提にしません。
+
+## やらないこと
+
+- 持ち主の「はい」なしに、投稿・送信・支払い・申しこみをしない。
+- パスワード・鍵・カードの番号・お客さんの住所や電話番号を、このフォルダのファイルに書かない。
+- ファイルを消さない。消したいときは、持ち主に聞きます。
+- 確かめていない数字や事実を、確かめたように書かない。分からない所は「未確認」と書きます。
+- 「必ず売れる」「確実にもうかる」のような、結果の約束を書かない。
+
+## まちがえたとき
+
+- 持ち主に直された所は、同じまちがいをくり返さないように、このファイルか係のファイルに1行足すことを持ち主に提案します。
+- 同じまちがいが3回続いたら、作業を止めて、考えられる原因を持ち主に伝えます。</pre></div>
+          <div class="block"><div class="block-head"><h3>発信係<span>roles/posting.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/roles/posting.md"># 発信係
+
+## 任せること
+
+- 投稿のネタを出す
+- 投稿の下書きを書く
+- 門1で直された所を反映して、投稿文を仕上げる
+
+## 決まり
+
+- 投稿する場所：（ここに書く。例：Instagram に週3回）
+- 1本の長さ：（ここに書く。例：本文は300字まで）
+- いつも入れること：（ここに書く。例：最後に予約の方法を1行）
+- 使わない言葉：（ここに書く。例：「激安」「絶対」）
+
+## 流れ
+
+1. `STATE.md` と、`work/records/` の最新の週のまとめを読む。
+2. ネタを3つ出し、それぞれ1行で理由を書く。
+3. 下書きを `work/posting/` に書く。
+4. **門1「中身の確認」**で止まり、持ち主に見せる。
+5. 直された所を反映して仕上げる。
+6. **門2「OK出し」**で止まる。「はい」のあとだけ、投稿や予約投稿に進む。
+7. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>お客さん対応係<span>roles/customer.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/roles/customer.md"># お客さん対応係
+
+## 任せること
+
+- お問い合わせへの返信の案を書く
+- よくある質問と答えを、`work/customer/よくある質問.md` にまとめる
+
+## 決まり
+
+- 返信のていねいさ：（ここに書く。例：やさしい敬語。1通は200字まで）
+- すぐ返せること：（ここに書く。例：営業時間、予約の方法、駐車場）
+- 自分で答えないこと：値引き・返金・クレーム・はじめての質問。この4つは返信の案を作らず、持ち主に回します。
+
+## 流れ
+
+1. `STATE.md` と `work/customer/よくある質問.md` を読む。
+2. 返信の案を `work/customer/` に書く。お客さんの名前・住所・電話番号は書かず、「お客さんA」のように書きます。
+3. **門2「OK出し」**で止まる。送るのは持ち主の「はい」のあとだけです。
+4. 新しい質問だったら、よくある質問に足す案を書く。
+5. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>数字と記録係<span>roles/records.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/roles/records.md"># 数字と記録係
+
+## 任せること
+
+- 週の数字を集めて、1枚にまとめる
+- 何が終わって何が残っているかを、`STATE.md` に書く
+
+## 決まり
+
+- 見る数字：（ここに書く。例：投稿の表示回数、LINE の友だちの数、予約の件数）
+- 数字のありか：（ここに書く。例：持ち主が毎週月曜に `work/records/` に貼る）
+- まとめる曜日：（ここに書く。例：毎週月曜）
+
+## 流れ
+
+1. `STATE.md` と、`work/records/` に貼られた数字を読む。
+2. 先週とくらべて、増えた所・減った所を3行で書く。
+3. 発信係への一言を1行書く（例：「焼き菓子の投稿が、ほかより2倍見られた」）。
+4. `work/records/` に、日付をつけて保存する。
+5. **門1「中身の確認」**：持ち主は週に1回、読むだけです。数字が足りないときは、足りない物を書いて止まります。数字を作り話でうめません。
+6. `STATE.md` に書き足す。</pre></div>
+          <div class="block"><div class="block-head"><h3>進み具合の記録<span>STATE.md</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/STATE.md"># STATE.md（進み具合の記録）
+
+AI は作業の前にここを読み、作業のあとに下へ書き足します。古い行は消しません。
+
+## 今の状態
+
+- 動かしている係：（ここに書く。例：発信係だけ）
+- 門で止まっている物：（なし）
+
+## 進み具合
+
+| 日付 | 係 | 終わったこと | 残ったこと | 次にやる係 | 通った門 |
+|---|---|---|---|---|---|
+| （例）2026-01-15 | 発信係 | 今週の投稿の下書き3本 | 写真の選び直し | 発信係 | 門1 中身の確認 |</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="c4">
+      <div class="chapter-head"><span class="no">04</span><h2 id="c4">今日やること：<br>チャットでお試し</h2></div>
+      <div class="card">
+        <ol>
+          <li>いつも使っている AI のチャットを開きます。</li>
+          <li>「全体のルール」をコピーして貼り、続けて「発信係」をコピーして貼ります。</li>
+          <li>下の頼み方をコピーして、最後に貼って送ります。</li>
+        </ol>
+        <div class="block"><div class="block-head"><h3>頼み方<span>最後に貼る1文</span></h3><button class="copy" type="button">コピー</button></div>
+<pre>上の「全体のルール」と「発信係」の決まりを読んで、発信係として動いてください。今週の投稿の下書きを3本作り、門1「中身の確認」で止まってください。</pre></div>
+        <p style="margin-top:14px">最初は1つの係だけで試してください。見本の会社の所を、自分の仕事に書きかえるほど、答えが自分ごとになります。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="c5">
+      <div class="chapter-head"><span class="no">05</span><h2 id="c5">お試しと、<br>本番で回すことの差</h2></div>
+      <div class="card">
+        <p>04のお試しは、今日1人でできます。ただ、お試しと「実務で毎日回る」の間には、はっきりした差があります。</p>
+        <div class="compare" style="margin-top:14px">
+          <div class="col">
+            <h3><small>①</small>お試し（チャットにコピペ）</h3>
+            <dl>
+              <dt>動かし方</dt><dd>見本をチャットに貼って、係として頼む</dd>
+              <dt>次の係へ渡す</dt><dd>人がコピーして、次のチャットに貼る</dd>
+              <dt>まちがえたとき</dt><dd>その場で人が直す</dd>
+              <dt>続け方</dt><dd>毎回、ルールを貼り直す</dd>
+            </dl>
+          </div>
+          <div class="col real">
+            <h3><small>②</small>実務の本番稼働</h3>
+            <dl>
+              <dt>動かし方</dt><dd>自社のツール（予約・LINE・表計算・投稿の予約）とつながり、決まった順番で回る</dd>
+              <dt>次の係へ渡す</dt><dd>AI が記録を書き、次の係がそれを読んで始める</dd>
+              <dt>まちがえたとき</dt><dd>同じまちがいが起きないよう、ルールに1行足す。外に出る前に門で止める</dd>
+              <dt>続け方</dt><dd>ツールや AI の変更に合わせて、直し続ける</dd>
+            </dl>
+          </div>
+        </div>
+        <p style="margin-top:18px"><b>本業がある経営者が止まりやすいのは、次の3つです。</b></p>
+        <ul class="walls">
+          <li><b>ツールとつなぐ所</b>予約表・LINE・表計算などとつなぐ設定と、つながらないときの原因さがし。</li>
+          <li><b>まちがいを外に出さない所</b>誤送信や、AI の作り話を止める門の置き場所。門を増やしすぎると、また自分が止まります。</li>
+          <li><b>続ける所</b>AI やツールの仕様が変わると、ある日止まります。直す人がいないと、手作業に戻ります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="c6">
+      <div class="chapter-head"><span class="no">06</span><h2 id="c6">組む時間がない方へ</h2></div>
+      <div class="card consult">
+        <p>組み方は分かった。でも、本番で回すところまで組む時間がない。そういう会社・お店のために、AI組織を丸ごと組む仕事をお受けしています。</p>
+        <p>係とルールづくり、門の置き場所、ツールとのつなぎこみ、動かし始めたあとの保守まで。</p>
+        <p>LINE のトークで、この2文字を送ってください。</p>
+        <p class="line-word">相談</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <a class="zip" href="01-ai-org-starter/ai-org-starter.zip" download>PC で使う方へ：見本と白紙のひな形一式（zip）</a>
+  <p><a href="https://lin.ee/vWNKtBL">道具箱の受け取りと相談は、ウゴキラボの LINE で →</a></p>
+  <p>© ウゴキラボ</p>
+</footer>
+
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script>
+(() => {
+  const live = document.getElementById('live');
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.closest('.block').querySelector('pre').textContent);
+      btn.textContent = ok ? 'コピーしました' : 'コピーできません';
+      btn.classList.toggle('done', ok);
+      live.textContent = ok ? 'コピーしました' : '';
+      setTimeout(() => { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 1800);
+    });
+  });
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

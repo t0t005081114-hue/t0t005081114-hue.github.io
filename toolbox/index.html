@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B3B6F">
 <meta name="description" content="AI組織を、自分の仕事で動かすための部品置き場。記入済みの見本をスマホで読んで、そのままコピーできます。">
-<title>ウゴキラボの道具箱｜#01 AI組織スターターセット</title>
+<title>ウゴキラボの道具箱｜AI組織を動かす部品</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800;900&display=swap" rel="stylesheet">
@@ -58,6 +58,10 @@ h1 em{font-style:normal;color:var(--yellow)}
 .soon-card b{font-size:16px;font-weight:900;letter-spacing:-.03em}
 .soon-card .num{font-weight:900;color:var(--sub);margin-right:6px}
 .soon-card p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.7}
+.shelf-main+.shelf-main{transform:rotate(.5deg)}
+.kit{margin-top:88px}
+.kit h2{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.25;letter-spacing:-.05em;margin-top:10px;text-shadow:4px 4px 0 var(--ink)}
+.kit .lead{margin-top:10px}
 .shelf-note{font-size:13px;opacity:.85;margin-top:2px}
 @media(min-width:640px){.soon-list{grid-template-columns:repeat(3,1fr)}}
 
@@ -150,11 +154,20 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <a class="go" href="#starter">開いて読む ↓</a>
     </article>
 
+    <article class="card shelf-main">
+      <span class="tag">公開中</span>
+      <p class="num">#02</p>
+      <h2>業務の切り分けシート</h2>
+      <p>何を AI に任せて、何を自分で持つか。自分の目で確かめたい所の手前で、仕事を切ります。</p>
+      <ul>
+        <li>線の引き所の決め方</li>
+        <li>完成見本（記入済みのシート）</li>
+        <li>白紙のシート</li>
+      </ul>
+      <a class="go" href="#split">開いて読む ↓</a>
+    </article>
+
     <div class="soon-list">
-      <article class="card soon-card">
-        <div class="row"><b><span class="num">#02</span>業務の切り分けシート</b><span class="tag soon">追加予定</span></div>
-        <p>何を AI に任せて、何を自分で持つか。決められずに止まる人へ。</p>
-      </article>
       <article class="card soon-card">
         <div class="row"><b><span class="num">#03</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
         <p>チャットが長くなると、答えがぼやける。そのときの引き継ぎ方。</p>
@@ -168,6 +181,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
   </div>
 
   <div class="wrap" id="starter">
+    <div class="kit"><p class="eyebrow">道具箱 #01</p><h2>AI組織スターターセット</h2></div>
     <section class="chapter" aria-labelledby="c1">
       <div class="chapter-head"><span class="no">01</span><h2 id="c1">プロンプト1つでは、<br>仕事が終わらない</h2></div>
       <div class="card">
@@ -541,8 +555,130 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
       </div>
     </section>
 
+  </div>
+
+  <div class="wrap" id="split">
+    <div class="kit"><p class="eyebrow">道具箱 #02</p><h2>業務の切り分けシート</h2><p class="lead">何を AI に任せて、何を自分で持つか。</p></div>
+
+    <section class="chapter" aria-labelledby="s1">
+      <div class="chapter-head"><span class="no">01</span><h2 id="s1">線は、確かめたい所の<br>手前に引く</h2></div>
+      <div class="card">
+        <p>丸投げすると、最後は自分でやり直しになる。AI が弱いのではなく、任せる所と自分で持つ所が混ざっているからです。</p>
+        <p><mark>自分の目で確かめたい所の手前で、仕事を切ります。</mark>切った所と所のあいだは AI の係に任せ、確かめる所だけ自分で持ちます。</p>
+        <p style="margin-top:18px"><b>「確かめたい所」の目安は、次の3つです。</b></p>
+        <ul class="walls">
+          <li><b>まちがうと、お金や信用に関わる所</b>値段・工事や商品の中身・お客さんとの約束。</li>
+          <li><b>外に出たら戻せない所</b>投稿・送信・支払い・申しこみの手前。</li>
+          <li><b>自分にしか分からない所</b>現場で見たこと・お客さんの事情。</li>
+        </ul>
+        <p style="margin-top:14px">それ以外の手順は、確かめなくても困らない所です。線が多すぎると、また自分が止まります。まずは2本まで。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="s2">
+      <div class="chapter-head"><span class="no">02</span><h2 id="s2">完成見本</h2></div>
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（切り分けシート）">
+          <button class="tab" role="tab" id="tab-split-sample" aria-controls="panel-split-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-split-blank" aria-controls="panel-split-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-split-sample" aria-labelledby="tab-split-sample">
+          <p class="panel-intro">#01 と同じ架空の会社（社員3人の小さなリフォーム会社）で、施工事例の投稿を切り分けた見本です。</p>
+          <div class="block"><div class="block-head"><h3>切り分けシート<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="02-work-split/sample.md"># 業務の切り分けシート（記入済みの見本）
+
+これは記入済みの見本です（架空の会社：社員3人の小さなリフォーム会社）。
+
+## 選んだ仕事
+
+施工事例の Instagram 投稿（工事が1件終わるごとに1本）
+
+## 手順と線
+
+| # | 手順 | 自分の目で確かめたい？ | 理由 | 任せる先 |
+|---|---|---|---|---|
+| 1 | 工事の記録（日付・やった工事・使った材料）をまとめる | いいえ | 現場のメモを写すだけ | 数字と記録係 |
+| 2 | 投稿のネタを3つ出す | いいえ | 選ぶのは次の門でよい | 発信係 |
+| 3 | 下書きを書く | いいえ | 直す所は門で伝える | 発信係 |
+| ―― | **ここで切る（門1 中身の確認）** | | | |
+| 4 | 工事の中身と値段が合っているか見る | はい | まちがうと、お客さんの信用に関わる | 自分 |
+| 5 | 写真に、お客さんの家や名前が分かる物がないか見る | はい | 外に出たら戻せない | 自分 |
+| 6 | 直された所を反映して仕上げる | いいえ | 言われた所を直すだけ | 発信係 |
+| ―― | **ここで切る（門2 OK出し）** | | | |
+| 7 | 予約投稿する | はい（「はい」と言うだけ） | 外に出す最後の手前 | 自分の「はい」のあと発信係 |
+| 8 | 1週間後の反応を記録する | いいえ | 数字を写すだけ | 数字と記録係 |
+
+## 自分で持つ所
+
+- 門1：工事の中身・値段・写真（手順4・5）
+- 門2：投稿の「はい」（手順7）
+
+## 決めたこと
+
+- 手順1〜3・6・8は、係に任せて止まらずに進める。
+- 線の手前で止まって見せてもらう。言い回しの好みは直さない。</pre></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-split-blank" aria-labelledby="tab-split-blank" hidden>
+          <p class="panel-intro">（ここに書く）の所をうめて使います。手順の数は、仕事に合わせて足したり減らしたりしてください。</p>
+          <div class="block"><div class="block-head"><h3>切り分けシート<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="02-work-split/blank.md"># 業務の切り分けシート
+
+## 使い方
+
+1. 仕事を1つ選び、最初から最後までの手順を順番に書く（5〜8行）。
+2. 手順ごとに「自分の目で確かめたい？」を書く。
+3. 「はい」の手順の手前に線を引く（「ここで切る」の行を入れる）。
+4. 線と線のあいだは、AI の係に任せる。確かめる所だけ自分で持つ。
+
+## 選んだ仕事
+
+（ここに書く）
+
+## 手順と線
+
+| # | 手順 | 自分の目で確かめたい？ | 理由 | 任せる先 |
+|---|---|---|---|---|
+| 1 | （ここに書く） | はい／いいえ | （ここに書く） | （係の名前、または自分） |
+| 2 | （ここに書く） | はい／いいえ | （ここに書く） | （ここに書く） |
+| 3 | （ここに書く） | はい／いいえ | （ここに書く） | （ここに書く） |
+| ―― | **ここで切る（門1 中身の確認）** | | | |
+| 4 | （ここに書く） | はい／いいえ | （ここに書く） | （ここに書く） |
+| 5 | （ここに書く） | はい／いいえ | （ここに書く） | （ここに書く） |
+| ―― | **ここで切る（門2 OK出し）** | | | |
+| 6 | （ここに書く） | はい／いいえ | （ここに書く） | （ここに書く） |
+
+## 自分で持つ所
+
+- 門1：（ここに書く）
+- 門2：（ここに書く）
+
+## 決めたこと
+
+- （ここに書く）</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="s3">
+      <div class="chapter-head"><span class="no">03</span><h2 id="s3">今日やること：<br>仕事を1つ切る</h2></div>
+      <div class="card">
+        <ol>
+          <li>いつも使っている AI のチャットを開きます。</li>
+          <li>「白紙」のシートをコピーして貼ります。</li>
+          <li>下の頼み方をコピーして、最後に貼って送ります。</li>
+        </ol>
+        <div class="block"><div class="block-head"><h3>頼み方<span>最後に貼る1文</span></h3><button class="copy" type="button">コピー</button></div>
+<pre>上のシートを使って、わたしの仕事を1つ切り分けたいです。どの仕事を、どんな順番でしているか、1つずつ質問してください。手順がそろったら表にして、「自分の目で確かめたい？」の列は空けたまま、わたしに聞いてください。</pre></div>
+        <p style="margin-top:14px">「確かめたい？」は、AI に決めさせず自分で答えてください。そこが、あなたが持つ所です。#01 の係のファイルがあれば、「任せる先」に係の名前を入れると、そのまま係の仕事になります。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
     <section class="chapter" aria-labelledby="c6">
-      <div class="chapter-head"><span class="no">06</span><h2 id="c6">組む時間がない方へ</h2></div>
+      <div class="chapter-head"><span class="no">相談</span><h2 id="c6">組む時間がない方へ</h2></div>
       <div class="card consult">
         <p>組み方は分かった。でも、本番で回すところまで組む時間がない。そういう会社・お店のために、AI組織を丸ごと組む仕事をお受けしています。</p>
         <p>係とルールづくり、門の置き場所、ツールとのつなぎこみ、動かし始めたあとの保守まで。</p>
@@ -580,16 +716,18 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
     });
   });
   const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const select = (tab) => tabs.forEach((t) => {
+  const own = (t) => [...t.parentElement.querySelectorAll('[role="tab"]')];
+  const select = (tab) => own(tab).forEach((t) => {
     const on = t === tab;
     t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
   });
-  tabs.forEach((t, i) => {
+  tabs.forEach((t) => {
     t.addEventListener('click', () => select(t));
     t.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+      const g = own(t), n = g[(g.indexOf(t) + (d || 0) + g.length) % g.length];
+      if (d) { select(n); n.focus(); }
     });
   });
 })();

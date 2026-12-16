@@ -105,6 +105,11 @@ mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit
 .copy.done{background:var(--ink);color:var(--yellow)}
 pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
 
+/* チラシと出てきた画面 */
+.pair{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:end;margin-bottom:18px}
+.pair img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px}
+.pair figcaption{font-size:13px;font-weight:800;line-height:1.5;margin-top:6px}
+
 /* お試しと本番の表 */
 .compare{display:grid;gap:12px}
 .compare .col{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;background:#fff}
@@ -167,13 +172,26 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <a class="go" href="#split">開いて読む ↓</a>
     </article>
 
+    <article class="card shelf-main">
+      <span class="tag">公開中</span>
+      <p class="num">#03</p>
+      <h2>見本を1枚つける<br>お願い文のひな形</h2>
+      <p>リールの画面の見た目を、言葉で説明しない。お店のチラシを1枚つけて頼みます。</p>
+      <ul>
+        <li>完成見本（チラシと、出てきた画面）</li>
+        <li>穴埋めのお願い文</li>
+        <li>うまく出ないときの直し方</li>
+      </ul>
+      <a class="go" href="#sample-image">開いて読む ↓</a>
+    </article>
+
     <div class="soon-list">
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#03</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#04</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
         <p>チャットが長くなると、答えがぼやける。そのときの引き継ぎ方。</p>
       </article>
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#04</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#05</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
         <p>AI の出来を、どこまで信じていいか分からない人へ。</p>
       </article>
     </div>
@@ -233,16 +251,37 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
 
         <div class="panel" role="tabpanel" id="panel-sample" aria-labelledby="tab-sample">
           <p class="panel-intro">架空の会社（社員3人の小さなリフォーム会社）で、全部うめた見本です。自分の仕事に近い所だけ書きかえれば使えます。</p>
+          <div class="block"><div class="block-head"><h3>前提シートだけ<span>まずはこの3つ</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/sample/AGENTS.md#わたしの仕事">## わたしの仕事（前提シート：AI が最初に読む前提）
+
+まずこの3つだけ書けば使えます。
+
+- 誰向けの仕事か（お客さん）：家を建てて20年以上たった、50〜70代のご夫婦。市内と、となりの2つの市。
+- 絶対NGな言い方：「激安」「今だけ」のようなあおり。ほかの会社の悪口。見積もりの前に、工事の日数や金額を言い切ること。
+- いつも出してほしい形：最初に答えを1行で。文は短く。お客さんへの返事は、最後に次の一歩を1つだけ（見積もりの日の候補など）。
+
+書けたら足す（なくても動きます）：
+
+- 仕事の内容：社員3人の小さなリフォーム会社。お風呂・台所・トイレの水まわりと、壁紙の張りかえが中心。社長と職人2人。
+- 発信する場所：Instagram（週3回）、LINE 公式アカウント（見積もりの受付）。
+- 言葉づかい：やさしい敬語。工事の専門用語は使わない（「クロス」ではなく「壁紙」）。</pre></div>
           <div class="block"><div class="block-head"><h3>全体のルール<span>AGENTS.md</span></h3><button class="copy" type="button">コピー</button></div>
 <pre data-src="01-ai-org-starter/sample/AGENTS.md"># AGENTS.md（AI組織の全体のルール）
 
 このフォルダで働く AI は、作業の前にこのファイルと `STATE.md` を必ず読んでください。
 これは記入済みの見本です（架空の会社）。持ち主は社長です。
 
-## わたしの仕事
+## わたしの仕事（前提シート：AI が最初に読む前提）
+
+まずこの3つだけ書けば使えます。
+
+- 誰向けの仕事か（お客さん）：家を建てて20年以上たった、50〜70代のご夫婦。市内と、となりの2つの市。
+- 絶対NGな言い方：「激安」「今だけ」のようなあおり。ほかの会社の悪口。見積もりの前に、工事の日数や金額を言い切ること。
+- いつも出してほしい形：最初に答えを1行で。文は短く。お客さんへの返事は、最後に次の一歩を1つだけ（見積もりの日の候補など）。
+
+書けたら足す（なくても動きます）：
 
 - 仕事の内容：社員3人の小さなリフォーム会社。お風呂・台所・トイレの水まわりと、壁紙の張りかえが中心。社長と職人2人。
-- お客さん：家を建てて20年以上たった、50〜70代のご夫婦。市内と、となりの2つの市。
 - 発信する場所：Instagram（週3回）、LINE 公式アカウント（見積もりの受付）。
 - 言葉づかい：やさしい敬語。工事の専門用語は使わない（「クロス」ではなく「壁紙」）。
 
@@ -372,16 +411,37 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
 
         <div class="panel" role="tabpanel" id="panel-blank" aria-labelledby="tab-blank" hidden>
           <p class="panel-intro">「（ここに書く）」の所をうめて使う白紙です。</p>
+          <div class="block"><div class="block-head"><h3>前提シートだけ<span>まずはこの3つ</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/blank/AGENTS.md#わたしの仕事">## わたしの仕事（前提シート：AI が最初に読む前提）
+
+まずこの3つだけ書けば使えます。
+
+- 誰向けの仕事か（お客さん）：（ここに書く。例：近所の子育て中の家族）
+- 絶対NGな言い方：（ここに書く。例：「激安」「今だけ」のようなあおり。説明なしの専門用語）
+- いつも出してほしい形：（ここに書く。例：最初に答えを1行で。文は短く）
+
+書けたら足す（なくても動きます）：
+
+- 仕事の内容：（ここに書く。例：駅前の小さなパン屋。予約の焼き菓子もある）
+- 発信する場所：（ここに書く。例：Instagram、LINE 公式アカウント）
+- 言葉づかい：（ここに書く。例：やさしい敬語。専門用語は使わない）</pre></div>
           <div class="block"><div class="block-head"><h3>全体のルール<span>AGENTS.md</span></h3><button class="copy" type="button">コピー</button></div>
 <pre data-src="01-ai-org-starter/blank/AGENTS.md"># AGENTS.md（AI組織の全体のルール）
 
 このフォルダで働く AI は、作業の前にこのファイルと `STATE.md` を必ず読んでください。
 `（ここに書く）` の所は、持ち主が自分の仕事に合わせてうめます。
 
-## わたしの仕事
+## わたしの仕事（前提シート：AI が最初に読む前提）
+
+まずこの3つだけ書けば使えます。
+
+- 誰向けの仕事か（お客さん）：（ここに書く。例：近所の子育て中の家族）
+- 絶対NGな言い方：（ここに書く。例：「激安」「今だけ」のようなあおり。説明なしの専門用語）
+- いつも出してほしい形：（ここに書く。例：最初に答えを1行で。文は短く）
+
+書けたら足す（なくても動きます）：
 
 - 仕事の内容：（ここに書く。例：駅前の小さなパン屋。予約の焼き菓子もある）
-- お客さん：（ここに書く。例：近所の子育て中の家族）
 - 発信する場所：（ここに書く。例：Instagram、LINE 公式アカウント）
 - 言葉づかい：（ここに書く。例：やさしい敬語。専門用語は使わない）
 
@@ -509,15 +569,19 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
     </section>
 
     <section class="chapter" aria-labelledby="c4">
-      <div class="chapter-head"><span class="no">04</span><h2 id="c4">今日やること：<br>チャットでお試し</h2></div>
+      <div class="chapter-head"><span class="no">04</span><h2 id="c4">今日やること：<br>1回置いて試す</h2></div>
       <div class="card">
         <ol>
-          <li>いつも使っている AI のチャットを開きます。</li>
-          <li>「全体のルール」をコピーして貼り、続けて「発信係」をコピーして貼ります。</li>
-          <li>下の頼み方をコピーして、最後に貼って送ります。</li>
+          <li>Claude で「プロジェクト」を1つ作ります。</li>
+          <li>プロジェクトの指示に、「全体のルール」と「発信係」をコピーして貼ります。貼るのは、この1回だけ。前提だけ試すなら「前提シートだけ」を貼ります。</li>
+          <li>そのプロジェクトで新しいチャットを開き、下の頼み方を貼って送ります。次からは、新しいチャットを開いても、ルールを貼り直す必要はありません。</li>
         </ol>
         <div class="block"><div class="block-head"><h3>頼み方<span>最後に貼る1文</span></h3><button class="copy" type="button">コピー</button></div>
-<pre>上の「全体のルール」と「発信係」の決まりを読んで、発信係として動いてください。今週の投稿の下書きを3本作り、門1「中身の確認」で止まってください。</pre></div>
+<pre>プロジェクトの指示にある「全体のルール」と「発信係」の決まりに沿って、発信係として動いてください。今週の投稿の下書きを3本作り、門1「中身の確認」で止まってください。</pre></div>
+        <p style="margin-top:14px">Gemini を使っている方は、「カスタマイズ」の「スキル」に1回入れておきます。チャットのたびに「/」に続けてスキルの名前を入れて呼び出します（Claude のプロジェクトとちがい、呼び出しは毎回要ります）。</p>
+        <p>「全体のルール」の中の「STATE.md を読む」「フォルダを作る」は、パソコンのフォルダで動かすときの決まりです。プロジェクトで試すときは、そこは読み流してかまいません。</p>
+        <div class="block"><div class="block-head"><h3>頼み方<span>前提シートだけを貼ったとき</span></h3><button class="copy" type="button">コピー</button></div>
+<pre>プロジェクトの指示にある前提シートに沿って、今週の投稿の下書きを1本作ってください。前提シートとずれる所があれば、下書きの前に聞いてください。</pre></div>
         <p style="margin-top:14px">最初は1つの係だけで試してください。見本の会社の所を、自分の仕事に書きかえるほど、答えが自分ごとになります。</p>
       </div>
     </section>
@@ -528,12 +592,12 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
         <p>04のお試しは、今日1人でできます。ただ、お試しと「実務で毎日回る」の間には、はっきりした差があります。</p>
         <div class="compare" style="margin-top:14px">
           <div class="col">
-            <h3><small>①</small>お試し（チャットにコピペ）</h3>
+            <h3><small>①</small>お試し（プロジェクトに1回置く）</h3>
             <dl>
-              <dt>動かし方</dt><dd>見本をチャットに貼って、係として頼む</dd>
+              <dt>動かし方</dt><dd>ルールをプロジェクトに1回置き、チャットで係として頼む</dd>
               <dt>次の係へ渡す</dt><dd>人がコピーして、次のチャットに貼る</dd>
               <dt>まちがえたとき</dt><dd>その場で人が直す</dd>
-              <dt>続け方</dt><dd>毎回、ルールを貼り直す</dd>
+              <dt>続け方</dt><dd>置いたルールを使い回す。直すのは人の手で</dd>
             </dl>
           </div>
           <div class="col real">
@@ -672,6 +736,67 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
         <div class="block"><div class="block-head"><h3>頼み方<span>最後に貼る1文</span></h3><button class="copy" type="button">コピー</button></div>
 <pre>上のシートを使って、わたしの仕事を1つ切り分けたいです。どの仕事を、どんな順番でしているか、1つずつ質問してください。手順がそろったら表にして、「自分の目で確かめたい？」の列は空けたまま、わたしに聞いてください。</pre></div>
         <p style="margin-top:14px">「確かめたい？」は、AI に決めさせず自分で答えてください。そこが、あなたが持つ所です。#01 の係のファイルがあれば、「任せる先」に係の名前を入れると、そのまま係の仕事になります。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="sample-image">
+    <div class="kit"><p class="eyebrow">道具箱 #03</p><h2>見本を1枚つける<br>お願い文のひな形</h2><p class="lead">言葉にしていない所まで写る頼み方。</p></div>
+
+    <section class="chapter" aria-labelledby="m1">
+      <div class="chapter-head"><span class="no">01</span><h2 id="m1">完成見本</h2></div>
+      <div class="card">
+        <div class="pair">
+          <figure><img src="03-sample-image/flyer.jpg" width="600" height="848" loading="lazy" alt="見本にした架空の整体院のチラシ。生成り色の地に、こげ茶の明朝の字、緑の細い枠、赤い丸、下に緑の波と葉っぱ。"><figcaption>つけた見本（架空の整体院のチラシ）</figcaption></figure>
+          <figure><img src="03-sample-image/result.jpg" width="386" height="808" loading="lazy" alt="Claude が作った縦長の画面。見出しは「肩こりの原因は3つ」。チラシと同じ色、字の形、枠、赤い丸、緑の波と葉っぱが入っている。"><figcaption>Claude のチャットで出た画面</figcaption></figure>
+        </div>
+        <p>色も、字の形も、緑の波も、言葉では頼んでいません。<mark>足したのは「見た目は、この見本に合わせてください。」の1行と、チラシの画像1枚です。</mark></p>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（お願い文のひな形）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-image-sample" aria-controls="panel-image-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-image-blank" aria-controls="panel-image-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-image-sample" aria-labelledby="tab-image-sample">
+          <p class="panel-intro">上の画面を出したときの、そのままのお願い文です。</p>
+          <div class="block"><div class="block-head"><h3>お願い文<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="03-sample-image/sample.md">リール用の画面を1つ、縦長のHTML（ブラウザで開ける画面）で作ってください。
+見出し：肩こりの原因は3つ
+項目：座りっぱなし、画面をのぞきこむ姿勢、浅い呼吸
+
+見た目は、この見本に合わせてください。</pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-image-blank" aria-labelledby="tab-image-blank" hidden>
+          <p class="panel-intro">（ここに書く）の所だけ、自分のお店の言葉に変えます。</p>
+          <div class="block"><div class="block-head"><h3>お願い文<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="03-sample-image/blank.md">リール用の画面を1つ、縦長のHTML（ブラウザで開ける画面）で作ってください。
+見出し：（ここに書く）
+項目：（ここに書く）、（ここに書く）、（ここに書く）
+
+見た目は、この見本に合わせてください。</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="m2">
+      <div class="chapter-head"><span class="no">02</span><h2 id="m2">今日やること：<br>画面を1つ頼む</h2></div>
+      <div class="card">
+        <ol>
+          <li>Claude の新しいチャットに「白紙」のお願い文を貼り、見出しと項目を書きます。</li>
+          <li>「見た目は、この見本に合わせてください。」の1行は、そのまま残します。</li>
+          <li>自分のお店のチラシの画像を1枚つけて、送ります。</li>
+        </ol>
+        <p>できるのは、動きのない画面が1枚です。スクショして、リールの編集アプリに入れて使います。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="m3">
+      <div class="chapter-head"><span class="no">03</span><h2 id="m3">うまく出ないとき</h2></div>
+      <div class="card">
+        <ul class="walls" style="margin-top:0">
+          <li><b>字がはみ出した</b>「2つ目の項目の字が、右にはみ出しています。直してください」のように、場所を言って頼みます。</li>
+          <li><b>写らない部分がある</b>「右上の赤い丸も入れてください」と、足りない物だけを言葉で足します。</li>
+          <li><b>画面ではなく、コードの文字が出た</b>シークレットチャットで起きました。ふつうのチャットで頼み直します。</li>
+        </ul>
+        <p style="margin-top:14px">見本にするのは、自分のお店の物だけ。ほかのお店のチラシや、お客さんの名前・顔が入った物は使いません。</p>
       </div>
     </section>
   </div>

@@ -105,6 +105,9 @@ mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit
 .copy.done{background:var(--ink);color:var(--yellow)}
 pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
 
+/* 4行が枠の下に隠れないよう、この節だけ全文を出す */
+#four-lines pre{max-height:none}
+
 /* チラシと出てきた画面 */
 .pair{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:end;margin-bottom:18px}
 .pair img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px}
@@ -153,6 +156,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <p>係3つと、人が決める2か所。記入済みの完成見本つき。</p>
       <ul>
         <li>3つの質問に答えるひな形</li>
+        <li>プロンプトの下に足す4行のひな形</li>
         <li>AI組織の設計図</li>
         <li>完成見本（全体のルール・係3つ・進み具合の記録）</li>
         <li>白紙のひな形</li>
@@ -233,6 +237,65 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
 <pre>駅前の小さなパン屋の、Instagramの投稿文を1つ書いてください。
 書く前に、足りないことを3つ質問してください。</pre></div>
         <p style="margin-top:14px">質問の中身は、毎回少し変わります。ひな形にないことを聞かれたら、その場で足してください。</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="four-lines" aria-labelledby="f1">
+      <div class="chapter-head"><span class="no">下に足す</span><h2 id="f1">4行のひな形</h2></div>
+      <div class="card">
+        <p>プロンプトが良くするのは、頼む所だけです。確かめる、直す、次に回すは、自分に残ります。<mark>保存したプロンプトはそのままで、下に4行とお店のメモを足します。</mark></p>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（4行のひな形）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-four-lines-sample" aria-controls="panel-four-lines-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-four-lines-blank" aria-controls="panel-four-lines-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-four-lines-sample" aria-labelledby="tab-four-lines-sample">
+          <p class="panel-intro">架空のパン屋の見本です。【進め方】より上は、保存したプロンプトの例です。ここは、自分がいつも使っている物のままでかまいません。</p>
+          <div class="block"><div class="block-head"><h3>プロンプト＋4行<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/four-lines-sample.md">あなたは実績10年のプロのSNSマーケターです。
+以下の条件を必ず守り、最高の投稿文を作成してください。
+・読者の心を動かす、共感を呼ぶ文章にする
+・冒頭の1行で読者の手を止める
+・お店の魅力が最大限に伝わるようにする
+・行動したくなる一文で締める
+
+テーマ：駅前の小さなパン屋の、Instagramの投稿文
+
+【進め方】
+1. 書く係：投稿文を書く
+2. 確かめる係：お店のメモと見くらべて、メモにない言葉を表で出し、文から消す
+3. ここで止まって、私の「はい」を待つ
+4. 回す係：「はい」のあとで、同じ内容をLINE用の短い文にする
+
+【お店のメモ】
+・駅前の小さなパン屋。北口から歩いて2分
+・夕方4時に、2回目の塩パンが焼き上がる。1個160円、夕方は30個だけ
+・営業は夕方6時半まで。日曜と月曜が休み
+・「こだわり」「絶品」は使わない</pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-four-lines-blank" aria-labelledby="tab-four-lines-blank" hidden>
+          <p class="panel-intro">書きかえるのは、1の「作る物」、4の「次に使う形」、お店のメモです。2と3はそのまま使います。</p>
+          <div class="block"><div class="block-head"><h3>プロンプト＋4行<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/four-lines-blank.md">（ここに、保存したプロンプトか、いつものお願いを貼る）
+
+【進め方】
+1. 書く係：（ここに書く。作る物。例：投稿文）を書く
+2. 確かめる係：お店のメモと見くらべて、メモにない言葉を表で出し、文から消す
+3. ここで止まって、私の「はい」を待つ
+4. 回す係：「はい」のあとで、同じ内容を（ここに書く。次に使う形。例：LINE用の短い文）にする
+
+【お店のメモ】
+・（ここに書く。どんなお店か・場所）
+・（ここに書く。商品やサービスの名前・値段・数・時間）
+・（ここに書く。営業時間・休み）
+・（ここに書く。使わない言葉）</pre></div>
+        </div>
+        <ol style="margin-top:18px">
+          <li>白紙をコピーして、（　）の所をうめます。</li>
+          <li>Claude のチャットに貼って送ります。文と、メモにない言葉の表が出て、そこで止まります。</li>
+          <li>表と文を読みます。よければ「はい」と返します。直したい所があれば、「はい」の代わりに書きます。</li>
+          <li>「はい」のあとに、次に使う形の文が出ます。出す前に、もう1回読んでください。</li>
+        </ol>
+        <p style="margin-top:14px">見落としもあります。「はい」の前に、自分の目でも読んでください。お客さんの名前や電話番号は書きません。</p>
       </div>
     </section>
 

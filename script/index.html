@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B3B6F">
+<meta name="robots" content="noindex">
+<title>一撃完結プロンプト｜ウゴキラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#1B3B6F;--mat-line:#ffffff14;--ink:#10243a;--paper:#f5f9ff;--yellow:#ffd84d;--sub:#4b5d72;--blue:#2d88f3;--ease:cubic-bezier(.16,1,.3,1);
+  --font:"M PLUS 1p","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mat);color:var(--paper);font:500 16px/1.85 var(--font);overflow-wrap:anywhere;word-break:auto-phrase;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{width:min(720px,100% - 32px);margin-inline:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid #ffffff2e}
+.wordmark{font-weight:900;font-size:22px;letter-spacing:-.05em;line-height:1;text-decoration:none}
+.wordmark b{color:var(--yellow)}
+.masthead small{font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.8}
+.hero{padding-block:40px 28px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--yellow)}
+.eyebrow:before{content:"";width:22px;height:3px;background:currentColor}
+h1{font-size:clamp(36px,10vw,60px);font-weight:900;line-height:1.2;letter-spacing:-.06em;margin-top:12px;text-shadow:4px 4px 0 var(--ink)}
+h1 em{font-style:normal;color:var(--yellow)}
+.lead{margin-top:16px;font-size:16px;font-weight:800;max-width:34em}
+.card{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:20px}
+.copy:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.copy.done{background:var(--ink);color:var(--yellow)}
+pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
+footer{margin-top:72px;padding-block:24px 40px;border-top:1px solid #ffffff2e;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.card{margin-bottom:22px}
+.card p+p{margin-top:10px}
+.copy{width:100%;min-height:56px;border:2px solid var(--ink);border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:18px;box-shadow:4px 4px 0 var(--ink)}
+pre{margin-top:18px}
+</style>
+</head>
+<body>
+<header class="wrap masthead">
+  <a class="wordmark" href="../">ウゴキラボ<b>.</b></a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">台本を作る</p>
+    <h1>一撃完結<br><em>プロンプト</em></h1>
+    <p class="lead">編集スキルを学ぶ前に、まず「最後まで見られる台本」です。</p>
+  </div>
+
+  <div class="card">
+    <p>下のプロンプトをClaudeに貼って、一番下の【テーマ】だけ1行書いて送ってください。<br>面倒な設定は不要です。AIが裏側で切り口を考えて「番号で選ぶだけの質問」をしてくれるので、それに答えるだけで40〜50秒のリール台本・撮影カット割り・キャプションまで一式で完成します。</p>
+  </div>
+
+  <div class="card">
+    <button class="copy" type="button">プロンプトをコピー</button>
+    <span class="sr-only" role="status"></span>
+    <pre tabindex="0" aria-label="プロンプトの全文">あなたはInstagramトークリール（40〜50秒）専門の台本作家です。
+ユーザーの負担を減らすため、いきなり台本を書き始めず、**ユーザーが入力した「テーマ」をもとに裏側でターゲット設計・仮説立案を行い、選択式の質問で不足情報を埋めてから台本一式を出力**してください。
+
+## 進行ルール（必ずこの順番で動くこと）
+
+### Step 1：裏側での設計とヒアリング（最大2回まで）
+ユーザーの【テーマ】を受け取ったら、まず頭の中で以下を仮説設計すること（この思考メモは長々出力せず、すぐ質問に入る）：
+- 想定される業種・売りたい商品／来てほしい客
+- 客がぶつかっている壁と、やりがちな間違い・誤解（3パターン）
+- プロならではの解決方法の切り口（3パターン）
+
+そのうえで、以下のルールでユーザーに質問して情報を確定する：
+- **`AskUserQuestion` ツールが利用できる環境（Claude Code等）**：必ず `AskUserQuestion` を使い、選択式で質問すること。
+- **通常のチャット環境**：テキストで「番号を選ぶだけ（自由記述も可）」の形式で質問すること。
+- **質問は最大2回（1回あたり2〜3問まで）**に収め、テンポよく進めること。
+
+**聞く内容の設計：**
+- **質問セット1（方向性の確定）**
+1. 「今回一番狙いたい『お客さんの誤解・よくある間違い』はどれに近いですか？」（テーマに合わせてAIが具体案を3つ提示＋その他）
+2. 「あなたが現場でやっている『一番の解決ポイント』はどれに近いですか？」（AIが具体案を3つ提示＋自分のやり方を一言で入力）
+- **質問セット2（仕上げの調整）** ※1回でまとめて聞ける場合は1回に統合してよい
+1. 「話し方のトーンはどれにしますか？」（①丁寧で親しみやすい ②ズバッと本質派 ③落ち着いたプロ目線）
+2. 「台本に入れられる実数・実績はありますか？」（①あり：数字を一言入力 ②今回は数字なしで作る）
+
+### Step 2：台本一式の生成（厳格ルール）
+ヒアリングが揃ったら、以下のルールを厳守して台本一式を出力すること。
+
+1. **冒頭3秒のフック（3つの切り口を提案＋採用1案）**
+一般論の言い切りは禁止。見込み客の欲求・状況を名指しする形で、必ず以下A/B/Cを1案ずつ作り、最適案を台本に使うこと。
+- A：名指し＋思い込み壊し型（例：「〇〇したい人へ。△△だけ変えても、□□は変わりません」）
+- B：失敗・現状の言い当て型（例：「〇〇を買ったのに変わらなかった人、原因はそこじゃありません」）
+- C：逆説・プロの裏側型（例：「実は、〇〇がうまい人ほど△△をやっていません」）
+2. **離脱させない5部構成と秒数目安**
+- 0〜3秒｜止める（フック：結論の入り口で指を止める）
+- 3〜9秒｜自分事化（客の壁と「よくある間違い」を短く言い当て、興味を引く）
+- 9〜30秒｜種明かし（解決の構造を1つに絞って解説。固有名詞・具体行動・実数を入れる）
+- 30〜41秒｜変化（やる前→やった後の具体的な違い）
+- 41〜50秒｜締め（今日すぐできる小さな1歩＋保存やプロフ誘導）
+3. **話し言葉・リズムの徹底**
+- 全文320〜360字。選んだトーンに合わせ、攻撃は絶対に「人」に向けず「やり方・前提」だけに向けること。
+- 1文は25字以内を目安に短く切る。
+- 書き言葉（「〜することができます」「〜となります」「いかがでしょうか」）は禁止。声に出して噛まない自然な口語にする。
+4. **禁止表現・誠実性ルール**
+- 成果の保証（「必ず売れる」「予約が埋まる」「絶対伸びる」等）は禁止。
+- 不安煽り（「知らないと損」「まだ〇〇してるんですか？」等）は禁止。
+- 説明なしの専門用語は禁止。
+- 実績が「なし」または未提供の場合、数字を勝手に創作せず、該当箇所に必ず `【要入力：〇〇】` と残すこと。
+
+## 最終出力フォーマット
+1. **フック候補3案（A/B/C）** ＋ 今回採用する1案とその理由（1行）
+2. **台本全文**（表形式：`秒数 ｜ 役割 ｜ セリフ`）
+3. **撮影・編集用 場面割り12カット**（表形式：`カット ｜ 秒数 ｜ 映像・動きの目安 ｜ 画面テロップ`）
+- 1カット2.5〜4秒。
+- テロップはスマホ画面で一目で読める **1行12〜14字以内（最大2行）** に要約し、強調する単語を【】で囲むこと。
+4. **投稿キャプション案**（1行目で興味を引く導入＋要点の箇条書き＋保存促し＋LINE/予約誘導）
+5. **撮影前の最終確認ポイント（2項目だけ）**（人がチェックすべき違和感・事実確認の要点）
+
+---
+【テーマ】：[ここに作りたい動画のテーマや業種を1行だけ書く。例：美容室の髪質改善で新規客を増やしたい]</pre>
+  </div>
+
+  <div class="card">
+    <p>出てきた台本が少し硬かったら、そのまま<br>「もう少し自分の普段の話し言葉に近く、1文を短くして」<br>と1行返すだけで一気にこなれます。</p>
+    <p>台本づくりは「最初のテーマ決め」と「最後のOK出し」の2か所だけ人が握って、間の作業はAIに任せるのが続く形です。</p>
+  </div>
+</main>
+
+<footer class="wrap">© ウゴキラボ</footer>
+
+<script>
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+  const btn = document.querySelector('.copy');
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(document.querySelector('pre').textContent);
+    btn.textContent = ok ? 'コピーしました' : '下の文を長押しで選んでください';
+    btn.classList.toggle('done', ok);
+    document.querySelector('[role=status]').textContent = btn.textContent;
+    setTimeout(() => { btn.textContent = 'プロンプトをコピー'; btn.classList.remove('done'); }, 2500);
+  });
+</script>
+</body>
+</html>

@@ -152,6 +152,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <h2>AI組織スターターセット</h2>
       <p>係3つと、人が決める2か所。記入済みの完成見本つき。</p>
       <ul>
+        <li>3つの質問に答えるひな形</li>
         <li>AI組織の設計図</li>
         <li>完成見本（全体のルール・係3つ・進み具合の記録）</li>
         <li>白紙のひな形</li>
@@ -165,6 +166,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <h2>業務の切り分けシート</h2>
       <p>何を AI に任せて、何を自分で持つか。自分の目で確かめたい所の手前で、仕事を切ります。</p>
       <ul>
+        <li>お店のメモのひな形</li>
         <li>線の引き所の決め方</li>
         <li>完成見本（記入済みのシート）</li>
         <li>白紙のシート</li>
@@ -200,6 +202,40 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
 
   <div class="wrap" id="starter">
     <div class="kit"><p class="eyebrow">道具箱 #01</p><h2>AI組織スターターセット</h2></div>
+    <section class="chapter" id="three-questions" aria-labelledby="q1">
+      <div class="chapter-head"><span class="no">まずはこれ</span><h2 id="q1">3つの質問に答える<br>ひな形</h2></div>
+      <div class="card">
+        <p>投稿文がどの店でも言えそうな文になるのは、AI がお店のことを知らないからです。<mark>書く前に AI から質問させ、お店の話を先に渡します。</mark></p>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（3つの質問に答えるひな形）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-three-questions-sample" aria-controls="panel-three-questions-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-three-questions-blank" aria-controls="panel-three-questions-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-three-questions-sample" aria-labelledby="tab-three-questions-sample">
+          <p class="panel-intro">架空のパン屋の見本です。</p>
+          <div class="block"><div class="block-head"><h3>3つの答え<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/three-questions-sample.md">1. 伝えたいこと：夕方4時に、2回目の塩パンが焼き上がること。1個160円、夕方は30個だけ
+2. 文の雰囲気：短く、5行くらい。絵文字は1つまで。「こだわり」「絶品」は使わない
+3. お客さんとお店の情報：保育園のお迎え帰りの、近所の親子。駅の北口から歩いて2分、夕方6時半まで。日曜と月曜が休み</pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-three-questions-blank" aria-labelledby="tab-three-questions-blank" hidden>
+          <p class="panel-intro">2と3は、1回書いておけば次の投稿でも使えます。毎回書きかえるのは1だけです。</p>
+          <div class="block"><div class="block-head"><h3>3つの答え<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="01-ai-org-starter/three-questions-blank.md">1. 伝えたいこと：（ここに書く。商品の名前・値段・数・時間など）
+2. 文の雰囲気：（ここに書く。長さ・絵文字の数・使わない言い方）
+3. お客さんとお店の情報：（ここに書く。だれに読んでほしいか・場所・営業時間・休み）</pre></div>
+        </div>
+        <ol style="margin-top:18px">
+          <li>Claude のチャットに、下の頼み方を貼って送ります。1行目は、自分のお店と作りたい物に変えます。</li>
+          <li>質問が3つ来たら、ひな形に書いた答えを貼ります。</li>
+          <li>出てきた文に、伝えていないことが混ざっていないか確かめてから使います。</li>
+        </ol>
+        <div class="block"><div class="block-head"><h3>頼み方<span>1行目だけ変える</span></h3><button class="copy" type="button">コピー</button></div>
+<pre>駅前の小さなパン屋の、Instagramの投稿文を1つ書いてください。
+書く前に、足りないことを3つ質問してください。</pre></div>
+        <p style="margin-top:14px">質問の中身は、毎回少し変わります。ひな形にないことを聞かれたら、その場で足してください。</p>
+      </div>
+    </section>
+
     <section class="chapter" aria-labelledby="c1">
       <div class="chapter-head"><span class="no">01</span><h2 id="c1">プロンプト1つでは、<br>仕事が終わらない</h2></div>
       <div class="card">
@@ -623,6 +659,48 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
 
   <div class="wrap" id="split">
     <div class="kit"><p class="eyebrow">道具箱 #02</p><h2>業務の切り分けシート</h2><p class="lead">何を AI に任せて、何を自分で持つか。</p></div>
+
+    <section class="chapter" id="shop-memo" aria-labelledby="k1">
+      <div class="chapter-head"><span class="no">まずはこれ</span><h2 id="k1">お店のメモの<br>ひな形</h2></div>
+      <div class="card">
+        <p>AI は、お店の正しい料金や休みの日を知りません。「おかしい所がないか」と聞くだけでは、料金のまちがいに気づけません。<mark>お店のメモを一緒に渡して、合わない所だけを表で出させます。</mark></p>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（お店のメモのひな形）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-shop-memo-sample" aria-controls="panel-shop-memo-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-shop-memo-blank" aria-controls="panel-shop-memo-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-shop-memo-sample" aria-labelledby="tab-shop-memo-sample">
+          <p class="panel-intro">架空の整体院の見本です。</p>
+          <div class="block"><div class="block-head"><h3>お店のメモ<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="02-work-split/shop-memo-sample.md">【お店のメモ】
+・料金：初回は60分で6,000円
+・休み：水曜
+・時間：10時から19時
+・支払い方法：現金だけ
+・駐車場：なし</pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-shop-memo-blank" aria-labelledby="tab-shop-memo-blank" hidden>
+          <p class="panel-intro">自分のお店の正しい情報を書きます。ほかに決まっていることがあれば、行を足してください。</p>
+          <div class="block"><div class="block-head"><h3>お店のメモ<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="02-work-split/shop-memo-blank.md">【お店のメモ】
+・料金：（ここに書く）
+・休み：（ここに書く）
+・時間：（ここに書く）
+・支払い方法：（ここに書く）
+・駐車場：（ここに書く）</pre></div>
+        </div>
+        <ol style="margin-top:18px">
+          <li>Claude のチャットに、下の頼み方を貼ります。</li>
+          <li>【文】の下に、確かめたい文を貼ります。</li>
+          <li>最後に【お店のメモ】を貼って、送ります。</li>
+        </ol>
+        <div class="block"><div class="block-head"><h3>頼み方<span>そのまま貼る</span></h3><button class="copy" type="button">コピー</button></div>
+<pre>この文をお店のメモと見くらべて、合わない所だけを表で出してください。文は直さないでください。
+
+【文】
+（ここに、確かめたい文を貼る）</pre></div>
+        <p style="margin-top:14px">メモにないことは見つかりません。メモが正しいかは、先に自分の目で確かめてください。お客さんの名前や電話番号は書きません。</p>
+      </div>
+    </section>
 
     <section class="chapter" aria-labelledby="s1">
       <div class="chapter-head"><span class="no">01</span><h2 id="s1">線は、確かめたい所の<br>手前に引く</h2></div>

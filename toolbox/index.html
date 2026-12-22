@@ -110,8 +110,8 @@ mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit
 .copy.done{background:var(--ink);color:var(--yellow)}
 pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
 
-/* 枠の下に隠れないよう、この3つの節だけ全文を出す */
-#four-lines pre,#fold-sheet pre,#show-check pre{max-height:none}
+/* 枠の下に隠れないよう、この節だけ全文を出す */
+#four-lines pre,#fold-sheet pre,#show-check pre,#make-ask pre{max-height:none}
 
 /* チラシと出てきた画面 */
 .pair{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:end;margin-bottom:18px}
@@ -222,13 +222,27 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <a class="go" href="#show-check">開いて読む →</a>
     </article>
 
+    <article class="card shelf-main">
+      <span class="tag">公開中</span>
+      <p class="num">#06</p>
+      <h2>1回で作らせる<br>頼み方</h2>
+      <p>作りたいものを言う。設計を先に言わせる。数字で確かめさせる。この3つを、1回で頼みます。</p>
+      <ul>
+        <li>Claudeに送る文（記入済みと白紙）</li>
+        <li>完成見本（看板の見積もりページと、返ってきた報告）</li>
+        <li>手書きメニューの写真から、押せるメニュー表を作らせる文</li>
+        <li>自分の目で確かめる所</li>
+      </ul>
+      <a class="go" href="#make-ask">開いて読む →</a>
+    </article>
+
     <div class="soon-list">
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#06</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#07</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
         <p>チャットが長くなると、答えがぼやける。そのときの引き継ぎ方。</p>
       </article>
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#07</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#08</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
         <p>AI の出来を、どこまで信じていいか分からない人へ。</p>
       </article>
     </div>
@@ -1181,6 +1195,118 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
         </div>
         <p style="margin-top:18px"><b>毎回使うなら</b></p>
         <p>書いた文をメモ帳に1つ残して、送る前に毎回同じ3つを見せます。新しいミスが出たら、項目を1つ入れかえます。こうして、自分の会社の検品ルールが育ちます。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="make-ask">
+    <div class="kit"><p class="eyebrow">道具箱 #06</p><h2>1回で作らせる<br>頼み方</h2><p class="lead">「〇〇を作って」だけで終わらせず、設計と確かめまで、1回で頼みます。</p>
+      <p style="margin-top:14px"><a href="#make-menu"><b>手書きメニューの写真から作る方はこちら ↓</b></a></p></div>
+
+    <section class="chapter" aria-labelledby="n1">
+      <div class="chapter-head"><span class="no">01</span><h2 id="n1">今日やること：<br>まず1つ作らせる</h2></div>
+      <div class="card">
+        <ol>
+          <li>Claude の新しいチャットを開きます。</li>
+          <li>下の文を送ります。「記入済み」はそのまま試せます。「白紙」は、（　）の中を自分の仕事に変えます。</li>
+          <li>最初に返ってくる2文の設計を読みます。思っていた物とちがえば、そこで止めて言い直します。</li>
+          <li>できたページを開き、答えの分かっている数字を1つ入れて確かめます。</li>
+        </ol>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（作らせる文）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-make-sample" aria-controls="panel-make-sample" aria-selected="true">完成見本<small>記入済み</small></button>
+          <button class="tab" role="tab" id="tab-make-blank" aria-controls="panel-make-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-make-sample" aria-labelledby="tab-make-sample">
+          <div class="block"><div class="block-head"><h3>看板の見積もりページ<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="06-make-ask/sample.md">看板の概算見積もりのページを、1つのHTMLファイル（index.html）で作ってください。幅と高さ（cm）と枚数を入れると、税込の金額が出るようにしてください。材料は1平方メートル12,000円、取り付けは1枚15,000円、消費税は10%です。
+作る前に、どう作るかを2文で先に教えてください。
+できたら、計算が合っているかを数字で確かめて、結果を報告してください。</pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-make-blank" aria-labelledby="tab-make-blank" hidden>
+          <div class="block"><div class="block-head"><h3>作らせる文<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="06-make-ask/blank.md">（作りたいもの）のページを、1つのHTMLファイル（index.html）で作ってください。（何を入れる）と、（何が出る）ようにしてください。（計算に使う数字や決まり）です。
+作る前に、どう作るかを2文で先に教えてください。
+できたら、計算が合っているかを数字で確かめて、結果を報告してください。</pre></div>
+        </div>
+        <p style="margin-top:18px"><b>3つの文の役割</b></p>
+        <ul class="walls">
+          <li><b>1 作りたいものを言う</b>何を入れると、何が出るのか。計算に使う数字と決まりも、ここで渡します。</li>
+          <li><b>2 設計を先に言わせる</b>思いちがいに、作り終わる前に気づけます。</li>
+          <li><b>3 数字で確かめさせる</b>「できました」ではなく、確かめた数字の表が返ります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="n2">
+      <div class="chapter-head"><span class="no">02</span><h2 id="n2">完成見本：<br>看板の見積もりページ</h2></div>
+      <div class="card">
+        <figure><img src="06-make-ask/estimate.jpg" width="800" height="1680" loading="lazy" style="display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px" alt="できたページ。幅180cm、高さ90cm、1枚と入れると、税込37,884円、材料費19,440円、取り付け費15,000円、消費税3,444円が出ている。"><figcaption style="font-size:13px;font-weight:800;margin-top:6px">上の「記入済み」の文を1回送って、できたページ（単価は架空）</figcaption></figure>
+        <p style="margin-top:18px"><b>先に返ってきた設計（要点）</b></p>
+        <p>入力と同時に、税込の金額と内訳を出す。1円未満は切り捨て、空欄や0には直し方を出す。</p>
+        <p style="margin-top:18px"><b>最後に返ってきた報告（抜き出し）</b></p>
+        <ul class="walls">
+          <li><b>180×90cm・1枚</b>税込 37,884円。手計算と一致</li>
+          <li><b>200×100cm・2枚</b>税込 85,800円。手計算と一致</li>
+          <li><b>頼んでいない決めごと</b>「1円未満は切り捨てにした。普段が四捨五入なら直す」と、向こうから確認が来ています</li>
+        </ul>
+        <p style="margin-top:14px">Opus 5.6 と、無料プランの標準モデル Sonnet 5.6 で1回ずつ試して、どちらも計算の合うページができました（2026年12月22日、Claude Code でのテスト）。チャットの画面では、出来や見え方が変わることがあります。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="n3">
+      <div class="chapter-head"><span class="no">03</span><h2 id="n3">自分の目で確かめる所</h2></div>
+      <div class="card">
+        <p><mark>最後の合格を出すのは、自分です。</mark></p>
+        <ul class="walls">
+          <li><b>過去の見積もりと同じ金額になるか</b>もう答えの出ている1件を入れて、くらべます。</li>
+          <li><b>端数の決まり</b>切り捨てか、四捨五入か。会社の決まりとちがえば「端数は四捨五入に直して」と送ります。</li>
+          <li><b>スマホでの見え方</b>「画面は確認していません」と報告に書かれることもあります。自分のスマホで1回開きます。</li>
+        </ul>
+        <p style="margin-top:14px">お客さんの名前・住所・電話番号は、頼む文に入れません。お客さんに見せる前に、金額は必ず人が見ます。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="n4">
+      <div class="chapter-head"><span class="no">04</span><h2 id="n4">「作りたいもの」の<br>書きかえ例</h2></div>
+      <div class="card">
+        <p>変えるのは1つ目の文だけです。設計と確かめの2文は、毎回そのまま使います。</p>
+        <ul class="walls">
+          <li><b>飲食店</b>宴会の人数とコースを入れると、合計と1人あたりの金額が出るページ</li>
+          <li><b>教室・サロン</b>回数券の枚数と有効期限を入れると、月に何回来れば使い切れるかが出るページ</li>
+          <li><b>会社</b>仕入れ値と売り値を入れると、粗利の金額と割合が出るページ</li>
+        </ul>
+        <p style="margin-top:14px">この3つは書き方の例です。テストしたのは、上の看板の見積もりと、下のメニュー表です。</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="make-menu" aria-labelledby="n5">
+      <div class="chapter-head"><span class="no">05</span><h2 id="n5">写真から作らせる：<br>手書きメニュー</h2></div>
+      <div class="card">
+        <ol>
+          <li><b>写真を渡す</b>：店のメニューを、文字が全部入るように撮ります。Claude の新しいチャットに、その写真を付けます。</li>
+          <li><b>作りたい形を言う</b>：下の文を、写真といっしょに送ります。このまま使えます。</li>
+          <li><b>読み違いを確かめさせる</b>：文の最後に入っています。返ってきた報告を読み、値段を写真と見くらべます。</li>
+        </ol>
+        <div class="block" style="margin-top:18px"><div class="block-head"><h3>押せるメニュー表<span>そのまま送れる文</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="06-make-ask/menu.md">添付したメニュー写真を読み取って、スマホで見られる「動くメニュー表」を単一HTMLファイルで作ってください。
+
+要件：
+- 写真内の料理名、価格、説明を正確に読み取ること。読めない文字は推測せず「要確認」と表示すること
+- おすすめ料理は大きく、写真風のカードで見せること
+- カテゴリーごとに切り替えられること
+- 料理カードをタップすると、説明と価格が大きく表示されること
+- 文字が重ならないこと。スマホ幅でも崩れないこと
+- 色は写真の雰囲気に合わせ、安っぽくしないこと
+- 実装前に設計方針を2文で伝えること
+- 完成後に、読み取りミス、文字の重なり、スマホ表示の確認結果を報告すること</pre></div>
+        <figure style="margin-top:18px"><img src="06-make-ask/menu.jpg" width="800" height="1731" loading="lazy" style="display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px" alt="できたメニュー表。筆文字の「おつまみ」の下に、すべて、揚げもの、焼き・炒め、小鉢の切りかえがあり、だし巻き390円が料理の絵つきで大きく出ている。"><figcaption style="font-size:13px;font-weight:800;margin-top:6px">Opus 5.6 が作ったメニュー表の、最初の画面。料理の絵は、AIが作ったイメージです</figcaption></figure>
+        <p style="margin-top:18px"><b>お客さんに見せる前に、人が見る所</b></p>
+        <ul class="walls">
+          <li><b>値段</b>1品ずつ、元の写真と見くらべます。</li>
+          <li><b>税込みか、税抜きか</b>写真に書いていなければ「要確認」と出ます。自分で決めて「全部税込みです」のように送ります。</li>
+          <li><b>料理の絵</b>AIのイメージは、店の料理とちがいます。本物の写真に替えます。</li>
+        </ul>
+        <p style="margin-top:14px">同じ写真と同じ文で1回ずつ試しました（2026年12月22日、Claude Code でのテスト）。Opus 5.5 も Opus 5.6 も、7品の名前と値段は写真どおりでした。上の画面になったのは 5.6 です。料理の絵は、パソコンに入っている無料の3Dソフト Blender を動かして作ったものなので、チャットの画面だけでは同じ絵になりません。5.6 は、できあがりまで約10分半かかり、報告のあとの確認に1回返事をしています。</p>
       </div>
     </section>
   </div>

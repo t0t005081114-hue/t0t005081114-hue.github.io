@@ -62,6 +62,11 @@ h1 em{font-style:normal;color:var(--yellow)}
 .kit{margin-top:88px}
 .kit h2{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.25;letter-spacing:-.05em;margin-top:10px;text-shadow:4px 4px 0 var(--ink)}
 .kit .lead{margin-top:10px}
+.back{display:flex;width:fit-content;align-items:center;min-height:44px;font-weight:900;font-size:15px}
+.kit .back{margin-bottom:14px}
+.back.end{margin-top:28px}
+main.one .kit{margin-top:16px}
+[hidden]{display:none!important}
 .shelf-note{font-size:13px;opacity:.85;margin-top:2px}
 @media(min-width:640px){.soon-list{grid-template-columns:repeat(3,1fr)}}
 
@@ -161,7 +166,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
         <li>完成見本（全体のルール・係3つ・進み具合の記録）</li>
         <li>白紙のひな形</li>
       </ul>
-      <a class="go" href="#starter">開いて読む ↓</a>
+      <a class="go" href="#starter">開いて読む →</a>
     </article>
 
     <article class="card shelf-main">
@@ -175,7 +180,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
         <li>完成見本（記入済みのシート）</li>
         <li>白紙のシート</li>
       </ul>
-      <a class="go" href="#split">開いて読む ↓</a>
+      <a class="go" href="#split">開いて読む →</a>
     </article>
 
     <article class="card shelf-main">
@@ -188,7 +193,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
         <li>穴埋めのお願い文</li>
         <li>うまく出ないときの直し方</li>
       </ul>
-      <a class="go" href="#sample-image">開いて読む ↓</a>
+      <a class="go" href="#sample-image">開いて読む →</a>
     </article>
 
     <article class="card shelf-main">
@@ -201,7 +206,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
         <li>残すか畳むかの判定（見本と白紙）</li>
         <li>畳み方と、書き換えの見本2つ</li>
       </ul>
-      <a class="go" href="#fold-sheet">開いて読む ↓</a>
+      <a class="go" href="#fold-sheet">開いて読む →</a>
     </article>
 
     <article class="card shelf-main">
@@ -214,7 +219,7 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
         <li>完成見本（ミス入りの見積書と、返ってきた一覧）</li>
         <li>自分の目で確かめる所</li>
       </ul>
-      <a class="go" href="#show-check">開いて読む ↓</a>
+      <a class="go" href="#show-check">開いて読む →</a>
     </article>
 
     <div class="soon-list">
@@ -1203,6 +1208,30 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
 <script>
 (() => {
   const live = document.getElementById('live');
+  // 棚で選んだ部品だけを出す（#show-check のような住所で直接ひらける）。住所がなければ棚だけ。
+  const main = document.getElementById('top');
+  const kits = [...main.children].filter((w) => w.querySelector('.kit'));
+  const intro = main.querySelectorAll(':scope > .hero, :scope > .shelf');
+  const back = '<a class="back" href="#top">← 一覧にもどる</a>';
+  kits.forEach((k) => {
+    k.querySelector('.kit').insertAdjacentHTML('afterbegin', back);
+    k.insertAdjacentHTML('beforeend', back.replace('back', 'back end'));
+  });
+  let open = null;
+  function route() {
+    const target = document.getElementById(location.hash.slice(1));
+    const kit = kits.find((k) => k.contains(target)) ?? null;
+    const from = open;
+    open = kit;
+    kits.forEach((k) => { k.hidden = k !== kit; });
+    intro.forEach((el) => { el.hidden = !!kit; });
+    main.classList.toggle('one', !!kit);
+    if (kit) return target === kit ? scrollTo(0, 0) : target.scrollIntoView();
+    // もどったら、さっき開いていた部品のカードの所へ
+    if (from) main.querySelector(`.go[href="#${from.id}"]`).closest('.card').scrollIntoView({ block: 'center' });
+  }
+  addEventListener('hashchange', route);
+  route();
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch {}
     const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });

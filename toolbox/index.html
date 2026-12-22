@@ -105,8 +105,8 @@ mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit
 .copy.done{background:var(--ink);color:var(--yellow)}
 pre{margin:0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;font:500 13px/1.75 var(--font);color:var(--ink);-webkit-overflow-scrolling:touch}
 
-/* 枠の下に隠れないよう、この2つの節だけ全文を出す */
-#four-lines pre,#fold-sheet pre{max-height:none}
+/* 枠の下に隠れないよう、この3つの節だけ全文を出す */
+#four-lines pre,#fold-sheet pre,#show-check pre{max-height:none}
 
 /* チラシと出てきた画面 */
 .pair{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:end;margin-bottom:18px}
@@ -204,13 +204,26 @@ footer .zip{display:inline-block;margin-bottom:10px;opacity:.9}
       <a class="go" href="#fold-sheet">開いて読む ↓</a>
     </article>
 
+    <article class="card shelf-main">
+      <span class="tag">公開中</span>
+      <p class="num">#05</p>
+      <h2>送る前に1枚見せる<br>検品のやり方</h2>
+      <p>見積書の合計ミスを、お客さんより先に見つける。直す場所だけを、一覧で返してもらいます。</p>
+      <ul>
+        <li>Claudeに送る文（見積書用・チラシ用）</li>
+        <li>完成見本（ミス入りの見積書と、返ってきた一覧）</li>
+        <li>自分の目で確かめる所</li>
+      </ul>
+      <a class="go" href="#show-check">開いて読む ↓</a>
+    </article>
+
     <div class="soon-list">
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#05</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#06</span>記憶リセット引き継ぎメモ</b><span class="tag soon">追加予定</span></div>
         <p>チャットが長くなると、答えがぼやける。そのときの引き継ぎ方。</p>
       </article>
       <article class="card soon-card">
-        <div class="row"><b><span class="num">#06</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
+        <div class="row"><b><span class="num">#07</span>辛口検品指示書</b><span class="tag soon">追加予定</span></div>
         <p>AI の出来を、どこまで信じていいか分からない人へ。</p>
       </article>
     </div>
@@ -1079,6 +1092,90 @@ AI は作業の前にここを読み、作業のあとに下へ書き足しま�
         <p>途中の報告は読みに行きません。止まるのは、この2か所だけです。</p>
         <p style="margin-top:18px"><b>最初の1つ</b></p>
         <p>いちばん確認が多い業務を1つだけ畳んで、前の形と出来をくらべてください。畳んで質が落ちたら、元に戻して大丈夫です。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="show-check">
+    <div class="kit"><p class="eyebrow">道具箱 #05</p><h2>送る前に1枚見せる<br>検品のやり方</h2><p class="lead">AIに新しい物を作らせる前に、これから出す1枚を見せます。返してもらうのは、直す場所の一覧だけです。</p></div>
+
+    <section class="chapter" aria-labelledby="h1">
+      <div class="chapter-head"><span class="no">01</span><h2 id="h1">今日やること：<br>見積書を1枚見せる</h2></div>
+      <div class="card">
+        <ol>
+          <li>今日出す見積書を、画像にします。パソコンの画面のスクショで大丈夫です。</li>
+          <li>お客さんの名前・住所・電話番号を、塗りつぶして消します。</li>
+          <li>Claude の新しいチャットに画像を1枚つけて、下の文を送ります。</li>
+          <li>返ってきた一覧を見て、自分で直します。</li>
+        </ol>
+        <div class="block"><div class="block-head"><h3>見積書用<span>そのまま送れる文</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="05-show-check/ask.md">この画像を見て、次の3つだけ確かめてください。
+1. 数字（計算、書きまちがい）
+2. 文字の重なり
+3. 画面のズレ（金額や題名の位置）
+直す場所だけを、一覧で返してください。直すのは私がやります。</pre></div>
+        <p style="margin-top:14px"><mark>「直すのは私がやります」の1行は、消さずに残します。</mark>見つけるのはAI、直すと決めるのは自分です。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="h2">
+      <div class="chapter-head"><span class="no">02</span><h2 id="h2">完成見本：<br>ミスを4か所入れた見積書</h2></div>
+      <div class="card">
+        <figure><img src="05-show-check/quote.jpg" width="800" height="968" loading="lazy" style="display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px" alt="架空の見積書。名刺印刷は12×1,450なのに17,900、消費税は26,760、合計は285,360、上の御見積金額は283,560。のぼり旗の金額14,100だけ、ほかの行より左にある。"><figcaption style="font-size:13px;font-weight:800;margin-top:6px">テストに使った見積書（お店も金額も架空）</figcaption></figure>
+        <p style="margin-top:18px"><b>返ってきた一覧（まとめ）</b></p>
+        <ul class="walls">
+          <li><b>名刺印刷の金額</b>17,900 → 17,400（12×1,450）</li>
+          <li><b>小計</b>258,600 → 258,100（名刺印刷を直すと変わる）</li>
+          <li><b>消費税</b>26,760 → 25,810</li>
+          <li><b>合計と、上の御見積金額</b>285,360 と 283,560 で食いちがい → どちらも 283,910</li>
+          <li><b>のぼり旗の「14,100」</b>金額は正しい。位置だけ、ほかの行より左にずれている</li>
+        </ul>
+        <p style="margin-top:14px">Opus 5.6 と、無料プランの標準モデル Sonnet 5.6 で3回ずつ試して、6回とも4か所全部が見つかりました（2026年12月22日、Claude Code でのテスト）。前の Opus 5.5 も、別のテストで全部見つけています。最新のモデルでなくても、今日から試せます。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="h3">
+      <div class="chapter-head"><span class="no">03</span><h2 id="h3">自分の目で確かめる所</h2></div>
+      <div class="card">
+        <p><mark>Claude が見ているのは、画像に写っている物だけです。</mark>次の3つは、元のメモやメールと見くらべてください。</p>
+        <ul class="walls">
+          <li><b>数量と単価</b>上の見本の「17,400」は、数量12と単価1,450円が正しい前提の答えです。約束した単価とちがっていても、画像だけでは分かりません。</li>
+          <li><b>宛名・日付・支払いの条件</b>名前は消して見せるので、送る直前に自分で見ます。</li>
+          <li><b>一覧の直し方</b>書いてあるとおりに直す前に、電卓で1回たしかめます。</li>
+        </ul>
+        <p style="margin-top:14px">見落としがゼロになる物ではありません。送る前の目を1つ増やす、という使い方です。</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="h4">
+      <div class="chapter-head"><span class="no">04</span><h2 id="h4">チラシやメニュー表は、<br>3つの項目を変える</h2></div>
+      <div class="card">
+        <p>変えるのは、1〜3の所だけです。前にお客さんから言われたミスを、そのまま項目にします。</p>
+        <div class="tabs" role="tablist" aria-label="見本と白紙の切りかえ（検品の文）" style="margin-top:18px">
+          <button class="tab" role="tab" id="tab-check-sample" aria-controls="panel-check-sample" aria-selected="true">完成見本<small>チラシ用</small></button>
+          <button class="tab" role="tab" id="tab-check-blank" aria-controls="panel-check-blank" aria-selected="false" tabindex="-1">白紙<small>自分で書く用</small></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-check-sample" aria-labelledby="tab-check-sample">
+          <figure><img src="05-show-check/flyer.jpg" width="800" height="1000" loading="lazy" style="display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px" alt="架空のカフェのチラシ。福袋は30%OFFで通常3,980円が2,980円。電話の行の右側が、店舗の地図の下にかくれている。"><figcaption style="font-size:13px;font-weight:800;margin-top:6px">テストに使ったチラシ（架空）</figcaption></figure>
+          <div class="block"><div class="block-head"><h3>チラシ用<span>記入済み</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="05-show-check/flyer-sample.md">この画像を見て、次の3つだけ確かめてください。
+1. 割引の計算
+2. 日付と曜日
+3. 絵や地図にかくれている文字
+直す場所だけを、一覧で返してください。直すのは私がやります。</pre></div>
+          <p style="margin-top:14px">返ってきたのは2つです。「30%OFFなら2,786円。2,980円は約25%引き」「電話の行の続きが、地図の下にかくれている」。日付と曜日は、合っているので直す所なし、と返りました。</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-check-blank" aria-labelledby="tab-check-blank" hidden>
+          <p class="panel-intro">（ここに書く）の3か所だけ、自分の仕事でよく出るミスに変えます。</p>
+          <div class="block"><div class="block-head"><h3>検品の文<span>白紙</span></h3><button class="copy" type="button">コピー</button></div>
+<pre data-src="05-show-check/blank.md">この画像を見て、次の3つだけ確かめてください。
+1. （ここに書く）
+2. （ここに書く）
+3. （ここに書く）
+直す場所だけを、一覧で返してください。直すのは私がやります。</pre></div>
+        </div>
+        <p style="margin-top:18px"><b>毎回使うなら</b></p>
+        <p>書いた文をメモ帳に1つ残して、送る前に毎回同じ3つを見せます。新しいミスが出たら、項目を1つ入れかえます。こうして、自分の会社の検品ルールが育ちます。</p>
       </div>
     </section>
   </div>
